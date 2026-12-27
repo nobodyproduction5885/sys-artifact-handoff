@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nobodyworld local Outbox summary v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "SchemaVersion",
+    "Status",
+    "BrowserUpload",
+    "ObservedUtc",
+    "Counts",
+    "OldestPendingAgeSeconds",
+    "Contexts"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "const": 1
+    },
+    "Status": {
+      "const": "LOCAL_QUEUE_SUMMARY_ONLY"
+    },
+    "BrowserUpload": {
+      "const": "NOT_VERIFIED"
+    },
+    "ObservedUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Counts": {
+      "$ref": "#/$defs/counts"
+    },
+    "OldestPendingAgeSeconds": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "Contexts": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/context"
+      }
+    }
+  },
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Ready",
+        "OsCopyNotVerified",
+        "UserConfirmed",
+        "Pending",
+        "Total"
+      ],
+      "properties": {
+        "Ready": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "OsCopyNotVerified": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "UserConfirmed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "Pending": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "Total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "OriginRepo",
+        "RunId",
+        "Counts"
+      ],
+      "properties": {
+        "OriginRepo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "RunId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 96
+        },
+        "Counts": {
+          "$ref": "#/$defs/counts"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ContextKey",
+        "ContextLabel",
+        "Counts",
+        "OldestPendingAgeSeconds",
+        "Runs"
+      ],
+      "properties": {
+        "ContextKey": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "ContextLabel": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "Counts": {
+          "$ref": "#/$defs/counts"
+        },
+        "OldestPendingAgeSeconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "Runs": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        }
+      }
+    }
+  }
+}

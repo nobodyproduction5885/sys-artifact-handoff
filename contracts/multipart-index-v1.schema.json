@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nobodyworld:artifact-handoff:multipart-index:1",
+  "title": "Multipart actual verified archive index v1 (candidate)",
+  "description": "Index contains no local paths or recipient attestation; exact plan match, actual byte caps, ZIP member CRC/SHA and whole member reconstruction must be verified. No self digest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "SchemaVersion",
+    "Kind",
+    "SelectionSha256",
+    "Selection",
+    "Parts",
+    "BrowserUploadVerified"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "const": 1
+    },
+    "Kind": {
+      "const": "CHAT_EVIDENCE_MULTIPART"
+    },
+    "SelectionSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "OriginRepo",
+        "RunId",
+        "ContextKey",
+        "ContextLabel",
+        "SourceKind",
+        "SourceSha256",
+        "ManifestSha256",
+        "MaxPartBytes",
+        "Members"
+      ],
+      "properties": {
+        "OriginRepo": {
+          "type": "string",
+          "pattern": "^Nobodyworld/[a-z0-9][a-z0-9_-]{0,199}$",
+          "maxLength": 200
+        },
+        "RunId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "ContextKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "ContextLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "SourceKind": {
+          "enum": [
+            "explicit-files",
+            "archive"
+          ]
+        },
+        "SourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "MaxPartBytes": {
+          "type": "integer",
+          "minimum": 65536,
+          "maximum": 400000000
+        },
+        "Members": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "Path",
+              "Bytes",
+              "Sha256",
+              "Group"
+            ],
+            "properties": {
+              "Path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "Bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 68719476736
+              },
+              "Sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "Group": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,31}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "Number",
+          "Group",
+          "FileName",
+          "Bytes",
+          "Sha256",
+          "Entries"
+        ],
+        "properties": {
+          "Number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "Group": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,31}$"
+          },
+          "FileName": {
+            "type": "string",
+            "pattern": "^part-[0-9]{5}\\.zip$"
+          },
+          "Bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 400000000
+          },
+          "Sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "Entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "MemberIndex",
+                "EntryName",
+                "Offset",
+                "Bytes",
+                "IsChunk",
+                "Sha256"
+              ],
+              "properties": {
+                "MemberIndex": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9999
+                },
+                "EntryName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "Offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 68719476736
+                },
+                "Bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 400000000
+                },
+                "IsChunk": {
+                  "type": "boolean"
+                },
+                "Sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "BrowserUploadVerified": {
+      "const": false
+    }
+  }
+}

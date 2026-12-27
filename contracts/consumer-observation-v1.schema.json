@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nobodyworld:artifact-handoff:consumer-observation:1",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SchemaVersion",
+        "ObservationId",
+        "AccountId",
+        "ChatUrl",
+        "ObservedUtc",
+        "ObserverRepo",
+        "ObserverCommit",
+        "ContextKey",
+        "MatchingContexts"
+      ],
+      "properties": {
+        "SchemaVersion": {
+          "const": 1
+        },
+        "ObservationId": {
+          "type": "string"
+        },
+        "AccountId": {
+          "type": "string"
+        },
+        "ChatUrl": {
+          "type": "string"
+        },
+        "ObservedUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ObserverRepo": {
+          "const": "Nobodyworld/app-clipboard-router"
+        },
+        "ObserverCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "ContextKey": {
+          "type": "string"
+        },
+        "MatchingContexts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SchemaVersion",
+        "ObservationId",
+        "AccountId",
+        "ChatUrl",
+        "ObservedUtc",
+        "ConsumerRepo",
+        "ConsumerCommit",
+        "ItemId",
+        "Sha256",
+        "EventId",
+        "State"
+      ],
+      "properties": {
+        "SchemaVersion": {
+          "const": 1
+        },
+        "ObservationId": {
+          "type": "string"
+        },
+        "AccountId": {
+          "type": "string"
+        },
+        "ChatUrl": {
+          "type": "string"
+        },
+        "ObservedUtc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ConsumerRepo": {
+          "const": "Nobodyworld/demo-consumer"
+        },
+        "ConsumerCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "ItemId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "Sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "EventId": {
+          "type": "string"
+        },
+        "State": {
+          "enum": [
+            "ATTACHMENT_OBSERVED",
+            "SUBMISSION_OBSERVED"
+          ]
+        }
+      }
+    }
+  ]
+}
