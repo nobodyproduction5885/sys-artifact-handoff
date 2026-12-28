@@ -1,26 +1,35 @@
 # Artifact Handoff
 
-Package artifacts for transfer and check their receipts.
+**Developer tool** · Source under review
 
-## Source overview
+Package transfer artifacts and inspect receipts with a Windows .NET toolset. Private consumer matching is disabled.
 
-The workspace includes `src/`, `tests/`, `contracts/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `global.json` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`tests/Nobodyworld.ArtifactHandoff.Multipart.Smoke/Program.cs`](tests/Nobodyworld.ArtifactHandoff.Multipart.Smoke/Program.cs).
 
-Receipt matching for the private consumer is disabled in this edition.
+Use fictional files and an empty destination. Verify the reconstructed bytes and part order, then check the behavior for a missing part. Native clipboard delivery requires a separate session.
 
-## Local data
+## Scope and data
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+Build the application project under src explicitly. Use disposable files to test multipart transfer and verify receipts independently of the disabled private consumer.
 
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-## Source checks
+## Check the source
 
-- Build the .NET project in Release configuration with dotnet build -c Release.
+Use the .NET SDK specified in [global.json](global.json) on Windows. Start in a clean checkout at the repository root.
+
+```sh
+dotnet build src/Nobodyworld.ArtifactHandoff/Nobodyworld.ArtifactHandoff.csproj -c Release
+```
+
+Use the project path explicitly. The smoke project and native desktop acceptance each have a separate entry point.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
